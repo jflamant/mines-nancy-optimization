@@ -72,7 +72,7 @@ with increasing penalties $\rho_1 < \rho_2 < \ldots < \rho_k \rightarrow +\infty
   Let $x^{(k)}$ be a global minimizer of [](#prob_rho_k). Suppose the sequence $\lbrace \rho_k\rbrace$ is strictly increasing with $\rho_k \rightarrow \infty$ as $k\to \infty$. Then every limit point of $\lbrace x^{(k)}\rbrace$ is a solution of [](#prob_penalty_original).
 :::
 
-This results suggests the following algorithm.
+This result suggests the following algorithm.
 
 :::{prf:algorithm} Penalty algorithm
 :label:alg:penalty_method

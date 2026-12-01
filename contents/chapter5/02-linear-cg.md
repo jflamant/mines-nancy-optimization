@@ -203,6 +203,7 @@ This leads to the following practical algorithm.
 4. **While** $\|r_k\|_2 \neq 0$ **do**:
     - $\alpha_k = \|r_k\|_2^2 / (d_k^\top Q d_k) $
     - $ x^{(k+1)} = x^{(k)} + \alpha_k d_k $
+    - $r_{k+1} = r_k + \alpha_k Q d_k$
     - $\beta_{k+1} = \|r_{k+1}\|_2^2 / \|r_k\|_2^2 $
     - $d_{k+1} = -r_{k+1} + \beta_{k+1} d_k $
     - $ k = k+1 $

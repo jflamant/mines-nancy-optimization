@@ -61,11 +61,11 @@ Often one replaces $\beta_{k+1}^{PR}$ with the more robust $\beta_{k+1}^{+} = \m
 We consider the minimization problem of the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function) in 2D.
 :::{math}
 \begin{array}{ll}
-\minimize &\quad (a-x_1)^2 + b(x_2-x_1^2)^2, \quad a, b \in \mathbb{R}\\
-\st & \quad x \in \mathbb{R}^n
+\minimize &\quad (a-x_1)^2 + b(x_2-x_1^2)^2, \quad a \in \mathbb{R}, b > 0\\
+\st & \quad x \in \mathbb{R}^2
 \end{array}
 :::
-which has a clear (global) optima at $x^\star = [a, a]^\top$ with optimal value $p^\star = 0$.
+which has a clear (global) optima at $x^\star = [a, a^2]^\top$ with optimal value $p^\star = 0$.
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -138,7 +138,7 @@ plt.figure(figsize=(10, 8))
 plt.contour(X1, X2, Z, levels=np.logspace(-1, 3, 20), cmap='viridis')
 plt.plot(x_fr[:, 0], x_fr[:, 1], 'o-', color='tab:blue', label='Fletcher-Reeves')
 plt.plot(x_pr[:, 0], x_pr[:, 1], 's-', color='tab:orange', label='Polak-Ribière')
-plt.plot(a, a, 'r*', markersize=15, label='Optimum')
+plt.plot(a, a**2, 'r*', markersize=15, label='Optimum')
 plt.xlabel('$x_1$')
 plt.ylabel('$x_2$')
 plt.title('Trace of CG Iterates on Rosenbrock Function')

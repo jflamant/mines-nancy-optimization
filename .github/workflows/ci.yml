@@ -12,6 +12,7 @@ permissions:
 jobs:
   check_html_build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 

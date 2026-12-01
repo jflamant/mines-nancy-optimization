@@ -94,7 +94,8 @@ project:
     title: true
 
 site:
-  template: book-theme
+  # Pinned so a new theme release cannot break the build; bump together with jupyter-book.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.1.1/book-theme.zip
   nav:
     - title: Lab Work
       url: /lab-work

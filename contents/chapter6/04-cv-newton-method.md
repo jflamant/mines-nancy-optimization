@@ -32,7 +32,7 @@ Under these assumptions, Newton's method with unit step size satisfies
 (Compare with the linear rate of gradient descent)
 
 :::{prf:proof}
- Start by evaluating the distance and exploit the fact that $\nabla f(x)^\star = 0$
+ Start by evaluating the distance and exploit the fact that $\nabla f(x^\star) = 0$
   \begin{align*}
     x^{(k+1)} - x^\star & =  x^{(k)} - x^\star - \left[\nabla^2f(x^{(k)})\right]^{-1}\nabla f(x^{(k)}) \\
     & = \left[\nabla^2f(x^{(k)})\right]^{-1}\left[\nabla^2 f(x^{(k)})(x^{(k)} - x^\star) - (\nabla f(x^{(k)})  - \nabla f(x^{\star}) )\right]
@@ -58,7 +58,7 @@ If we choose $x^{(0)}$ such that $\Vert x^{(0)} - x^\star \Vert \leq \min(r, 1/(
 \begin{align*}
   \Vert  x^{(k+1)} - x^\star \Vert_2 &\leq  L' \Vert  x^{(k)} - x^\star \Vert_2^2\\
   &\leq L' \cdot (L')^2 \Vert  x^{(k-1)} - x^\star \Vert_2^4\\
-  & \leq L'(L')^{2}\cdots (L')^{2^{k+1}} \Vert x^{(0)} - x^\star \Vert_2^{2^{k+1}}\\
+  & \leq L'(L')^{2}\cdots (L')^{2^{k}} \Vert x^{(0)} - x^\star \Vert_2^{2^{k+1}}\\
   & = (L')^{2^{k+1}-1}\Vert x^{(0)} - x^\star \Vert_2^{2^{k+1}}
 \end{align*}
 
@@ -72,7 +72,8 @@ If we choose $x^{(0)}$ such that $\Vert x^{(0)} - x^\star \Vert \leq \min(r, 1/(
     \Vert \nabla f(x^{(k+1)})\Vert_2 &= \Vert \nabla f (x^{(k+1)})- \nabla f(x^{(k)}) - \nabla^2f(x^{(k)})  p^{(k)}\Vert_2\\
     &= \left\Vert\int_0^1 \nabla^2f(x^{(k)} + t  p^{(k)})  p^{(k)}\mathrm{d}t- \nabla^2f(x^{(k)})  p^{(k)}\right\Vert_2\\
     &\leq \frac{1}{2}L\Vert   p^{(k)}\Vert_2^2 \\
-    & \leq L' \Vert \nabla f(x^{(k)})\Vert_2^2
+& \leq \frac{1}{2}L \Vert \nabla^2 f(x^{(k)})^{-1}\Vert^2 \Vert \nabla f(x^{(k)})\Vert_2^2\\
+& \leq 2L \Vert \nabla^2 f(x^{\star})^{-1}\Vert^2 \Vert \nabla f(x^{(k)})\Vert_2^2
   \end{align*}
   which shows that gradient norms converge quadratically.
 :::

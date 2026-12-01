@@ -45,7 +45,7 @@ $$
 This shows that the quantity $\sum_{k=0}^{K-1} \Vert \nabla f( x^{(k)})\Vert_2^2$ is upper bounded by a positive constant $2L \left[f(x^{(0)}) - f(x^\star)\right]$, for any value of $K$. Therefore, one has necessarily
 $$\lim_{K\rightarrow \infty} \Vert \nabla f( x^{(K)})\Vert_2^2 = 0$$
 
-Hence, **gradient descent converges to a stationary point** of $f$.
+Hence, **the gradient norms converge to zero**: any limit point of $\lbrace x^{(k)}\rbrace$ (if it exists) is a stationary point of $f$ (by continuity of $\nabla f$).
 
 In addition, we get that
 $$
@@ -118,7 +118,7 @@ To illustrate why we can only boundedness of iterates, let us consider the speci
 :::{hint} Understanding boundedness of iterates: the special case of quadratic functions
 Let $f: x \mapsto \frac{1}{2} x^\top Qx -   p^\top x$ with $Q \succeq 0$, hence $f$ is convex. Recall that $\nabla f(x) = Qx - p$; moreover over $f$ is $L$-smooth with $L = \Vert Q\Vert_2 = \max_{\Vert x \Vert = 1} \Vert Q x\Vert_2 = \max_{i} \vert\lambda_i(Q)\vert$.
 
-Since $Q\succeq 0$ a solution always exists (but not necessarily unique), given by $x^\star = Q^\dagger  p$ where $Q^\dagger$ is the pseudo inverse of $Q$ ($Q^\dagger = Q^{-1}$ when $Q\succ 0$).
+We assume that $p \in \im(Q)$ (otherwise $f$ is unbounded below, e.g., $Q = 0$, $p\neq 0$). Then a solution exists (but is not necessarily unique), e.g., $x^\star = Q^\dagger  p$ where $Q^\dagger$ is the pseudo-inverse of $Q$.
 
 <!-- Interestingly, for convex quadratic functions we have that $p = Qx^\star$ (because $\nabla f(x^\star) = 0)$. This permits to write the suboptimality in a simple way:
 $$ f(x^{(k)}) - f(x^\star) &= \frac{1}{2}x^{(k)\top} Q x^{(k)} - p^\top x^{(k)} - \frac{1}{2}(x^\star)^\top Q x^\star + p^\top x^\star\\
@@ -182,7 +182,7 @@ Since $Q \succ 0$, the eigenvalues of $I_n -\frac{1}{L}Q$ are in $[0, 1-(m/L)]$.
 
 Therefore, by recursion
 $$
-   \Vert x^{(K)} - x^*\Vert_2^2 \leq \left(1-\frac{m}{L}\right)^K \Vert x^{(0)} - x^*\Vert_2^2.
+   \Vert x^{(K)} - x^*\Vert_2^2 \leq \left(1-\frac{m}{L}\right)^{2K} \Vert x^{(0)} - x^*\Vert_2^2.
 $$
 (Similar proof for objective values).
 :::
@@ -197,7 +197,7 @@ $$
 Let us minimize this inequality with respect to $z$.
 The LHS is clearly minimized for $z = x^\star$. On the other hand, the RHS is minimized for $z= x - (1/m)\nabla f(x)$. Thus,
 $$
-f(x^\star) \geq f(x) + \nabla f(x)^\top  \frac{1}{m}\nabla f(x) + \frac{m}{2}\Vert \frac{1}{m}\nabla f(x)\Vert^2 = f(x) - \frac{1}{2m}\Vert \nabla f(x)\Vert^2
+f(x^\star) \geq f(x) -\frac{1}{m} \nabla f(x)^\top  \nabla f(x) + \frac{m}{2}\Vert \frac{1}{m}\nabla f(x)\Vert^2 = f(x) - \frac{1}{2m}\Vert \nabla f(x)\Vert^2
 $$
 Rearranging terms, we obtain the famous Polyak-Lojasiewicz (PL) inequality
 $$
@@ -230,7 +230,7 @@ Computing the distance between the current iterate and the optimum, we get
 \Vert x^{(k+1)} - x^\star\Vert_2^2 &=  \Vert x^{(k)} - \alpha\nabla f(x^{(k)}) - x^\star\Vert_2^2 & \text{ (GD)}\\
 &= \Vert x^{(k)} - x^\star \Vert^2 +\alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 - 2\alpha\nabla f(x^{(k)})^\top (x^{(k)} - x^\star)& \\
 &= \Vert x^{(k)} - x^\star \Vert^2 +\alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 + 2\alpha\nabla f(x^{(k)})^\top (x^\star-x^{(k)} )& \\
-&\leq \Vert x^{(k)} - x^\star \Vert^2 + \alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 + 2\alpha(f(x^\star) - f(x^{(k)})) - \alpha m \Vert x^{(k)} - x^\star\Vert & \text{(strong convexity)}\\
+&\leq \Vert x^{(k)} - x^\star \Vert^2 + \alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 + 2\alpha(f(x^\star) - f(x^{(k)})) - \alpha m \Vert x^{(k)} - x^\star\Vert^2 & \text{(strong convexity)}\\
 &= (1-\alpha m)\Vert x^{(k)} - x^\star \Vert^2 + \alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 + 2\alpha(f(x^\star) - f(x^{(k)})) &\\
 &\leq (1-\alpha m)\Vert x^{(k)} - x^\star \Vert^2 + \alpha^2 \Vert \nabla f(x^{(k)})\Vert^2 - \frac{\alpha}{L}\Vert \nabla f(x^{(k)})\Vert^2 & (\text{$L$-smooth property})\\
 &= (1-\alpha m)\Vert x^{(k)} - x^\star \Vert^2 + \alpha(\alpha - \frac{1}{L}) \Vert \nabla f(x^{(k)})\Vert^2 &\\
@@ -308,13 +308,13 @@ For gradient descent with constant stepsize, *convergence properties* depend on 
 
 | assumption on $f$      | stepsize $\alpha$  | rate                                            | convergence of iterates? |
 | ----------------------- | ------------------ | ----------------------------------------------- | -------------- |
-| smooth                  | $\alpha = \frac{1}{L}$    | $\Vert\nabla f(x^{(K)})\Vert = \mathcal{O}(1/\sqrt{K})$ | –              |
+| smooth                  | $\alpha = \frac{1}{L}$    | $\min_{0\leq k\leq K-1}\Vert\nabla f(x^{(k)})\Vert = \mathcal{O}(1/\sqrt{K})$ | –              |
 | convex, smooth          | $\alpha = \frac{1}{L}$    | $f(x^{(K)}) - f(x^\star) = \mathcal{O}(1/K)$   | bounded        |
 | strongly convex, smooth | $\alpha = \frac{1}{L}$    | $f(x^{(K)}) - f(x^\star) = \mathcal{O}(c^{K})$  | yes            |
 | strongly convex, smooth | $\alpha = \frac{2}{L+m}$ | $f(x^{(K)}) - f(x^\star) = \mathcal{O}(d^{2K})$ | yes            |
 
 :::{note} What about other stepsize strategies?
-Most of the results for constant step size can be adapted to other stepsize strategies. \bigskip
+Most of the results for constant step size can be adapted to other stepsize strategies.
 
 For instance, let $f$ be $L$-smooth and $m$-strongly convex. We have:
 - **Optimal step size** same result as $\alpha = \frac{1}{L}$, i.e.,

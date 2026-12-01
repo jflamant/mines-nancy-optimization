@@ -34,7 +34,7 @@ Let $x^\star$ and $(\lambda^\star, \nu^\star)$ be primal and dual optimal, respe
   &\leq f_0(x^\star)+ \sum_{i=1}^m \lambda_i^\star f_i(x^\star) + \sum_{i=1}^p \nu_i^\star h_i(x^\star)&\text{($\inf$ property)}\\
   &\leq f_0(x^\star)&\text{($x^\star, \lambda^\star$ are feasible)}
 \end{align*}
-Since by definition, $\sum_{i=1}^m \lambda_i^\star f_i(x^\star) \leq 0$, we conclude that $\sum_{i=1}^m \lambda_i^\star f_i(x^\star) = 0$ and since each term in the sum is negative, one has the **complementary slackness property**
+Since by definition, $\sum_{i=1}^m \lambda_i^\star f_i(x^\star) \leq 0$, we conclude that $\sum_{i=1}^m \lambda_i^\star f_i(x^\star) = 0$ and since each term $\lambda_i^\star f_i(x^\star)$ in the sum is nonpositive, one has the **complementary slackness property**
 $$
 \lambda_i^\star f_i(x^\star) = 0, \quad i=1, \ldots, m
 $$
@@ -44,11 +44,11 @@ This means that the $i$-th optimal Lagrange multiplier $\lambda_i^\star$ is zero
 
 ## KKT conditions
 
-Under [the assumptions above](#assumption_KKT), we can formulate two KKT conditions for nonconvex and convex problems, respectively.
+Under [the assumptions above](#assumption_KKT), we can formulate two KKT conditions for general (possibly nonconvex) and convex problems, respectively.
 
 
-:::{prf:theorem} KKT conditions for nonconvex problems
-Let $x^\star$ and $(\lambda^\star, \nu^\star)$ be primal and dual optimal with zero duality gap.
+:::{prf:theorem} KKT conditions (general problems)
+Suppose $f_0, f_i, h_i$ are differentiable. Let $x^\star$ and $(\lambda^\star, \nu^\star)$ be primal and dual optimal with zero duality gap.
 Then one has
 - Primal feasibility:
 $$f_i(x^\star) \leq 0, &\quad i=1, \ldots, m \\
@@ -62,7 +62,7 @@ $$\lambda_i^\star f_i(x^\star) = 0, \quad i=1, \ldots, m$$
 $$
 \nabla_{x} L(x^\star, \lambda^\star, \nu^\star) = 0 \Longleftrightarrow \nabla f_0(x^\star) + \sum_{i=1}^m \lambda_i^\star \nabla f_i({x^\star}) +\sum_{i=1}^p \nu_i^\star \nabla h_i(x^\star) = 0
 $$
-These five conditions are known as Karush-Kuhn-Tucker conditions.
+These conditions are known as Karush-Kuhn-Tucker (KKT) conditions.
 :::
 
 Hence, for any (differentiable) optimization problem where **strong duality holds**, KKT conditions are necessary conditions for optimality of the triplet $(x^\star, \lambda^\star, \nu^\star)$.
@@ -78,7 +78,7 @@ For convex problems, the KKT conditions become sufficient. Recall that a general
 :::
 
 :::{prf:theorem} KKT conditions for convex problems
-Consider the convex problem [](#cvx_pb_kkt) and let $\tilde{x}$ and $(\tilde\lambda, \tilde\nu)$ satisfy the KKT conditions
+Consider the convex problem [](#cvx_pb_kkt) with differentiable $f_0, \ldots, f_m$, and let $\tilde{x}$ and $(\tilde\lambda, \tilde\nu)$ satisfy the KKT conditions
 - Primal feasibility:
 $$f_i(\tilde x) \leq 0, &\quad i=1, \ldots, m \\
 A\tilde x = b$$
@@ -89,7 +89,7 @@ $$\tilde\lambda_i \geq 0, \quad i=1, \ldots, m$$
 $$\tilde\lambda_i f_i(\tilde x) = 0, \quad i=1, \ldots, m$$
 - Stationarity of the Lagrangian with respect to $x$
 $$
-\nabla_{x} L(\tilde x, \tilde\lambda, \tilde\nu) = 0 \Longleftrightarrow \nabla f_0(\tilde x) + \sum_{i=1}^m \lambda_i \nabla f_i(\tilde{x}) + A^\top \tilde\nu = 0
+\nabla_{x} L(\tilde x, \tilde\lambda, \tilde\nu) = 0 \Longleftrightarrow \nabla f_0(\tilde x) + \sum_{i=1}^m \tilde\lambda_i \nabla f_i(\tilde{x}) + A^\top \tilde\nu = 0
 $$
 Then $\tilde x$ is primal optimal, $(\tilde \lambda, \tilde \nu)$ are dual optimal, with zero duality gap.
 :::
@@ -101,7 +101,7 @@ Understanding why KKT works:
 - stationarity of the Lagrangian with the fact that $L(\cdot, \tilde{\lambda}, \tilde{\nu})$ is convex show that $\tilde{x}$ minimizes the Lagrangian over $x$. Thus by definition $g(\tilde{\lambda}, \tilde{\nu}) = L(\tilde{x},\tilde{\lambda}, \tilde{\nu})$.
 - hence $f_0(\tilde{x}) = g(\tilde{\lambda}, \tilde{\nu})$. Strong duality follows and $(\tilde{x}, \tilde{\lambda}, \tilde{\nu})$ are optimal.
 
-In general, for convex problems KKT conditions are only **sufficient**. However, provided that strong duality holds, they become **necessary and sufficient**.
+In general, for convex problems KKT conditions are only **sufficient**. However, provided that strong duality holds and the dual optimum is attained, they become **necessary and sufficient**.
 
 :::{prf:proposition} KKT conditions for convex problems: necessary and sufficient case.
 :label:prop:KKT_sufficient_necessary
@@ -115,11 +115,11 @@ In particular, Slater's condition implies strong duality and that the dual optim
 Solve the following optimization problem using KKT conditions:
 $$
   \begin{split}
-    \minimize&\quad \frac{1}{2}x^\top Q x - p^\top x+r\\
+    \minimize&\quad \frac{1}{2}x^\top Q x - q^\top x+r\\
     \text{subject to}&\quad Ax = b
     \end{split}
 $$
-where $Q \succeq 0, A\in \mathbb{R}^{p\times n}, b\in \mathbb{R}^{p}$ and $\operatorname{rank} A = p < n$.
+where $Q \succ 0, A\in \mathbb{R}^{p\times n}, b\in \mathbb{R}^{p}$ and $\operatorname{rank} A = p < n$.
 :::
 
 ## Summary

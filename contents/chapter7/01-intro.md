@@ -10,20 +10,20 @@ In this chapter, we will introduce tools to characterize (and sometimes, solve) 
 \end{array}
 :::
 
-This problem **is not necessarily convex**. However, as we will see, certain tools rely on the assuming that [](#eq:general_optim_chapter7) is a convex problem. This will be clearly stated in the text.
+This problem **is not necessarily convex**. However, as we will see, certain tools rely on assuming that [](#eq:general_optim_chapter7) is a convex problem. This will be clearly stated in the text.
 
 Recall from [Chapter 1](../chapter1/01-intro.md) some important notions. The **constraint set** of  [](#eq:general_optim_chapter7) is given by
 $$\Omega = \left\lbrace x \in \mathbb{R}^n \mid f_i(x) \leq 0, \:  i = 1, \ldots, m, \quad
 h_i(x)  = 0, \: i = 1, \ldots,p\right\rbrace$$
 whereas its **domain** is
 $$
-\mathcal{D} = \bigcap_{i=0}^m \dom f_i \;\cap\; \bigcap_{j=1}^p \text{dom}\, h_j.
+\mathcal{D} = \bigcap_{i=0}^m \dom f_i \;\cap\; \bigcap_{j=1}^p \dom h_j.
 $$
 The **feasible set** is then
 $$\mathcal{F} = \mathcal{D} \cap \Omega = \{ x \in \mathcal{D} \mid f_i(x) \leq 0, i=1, \ldots, m,\; h_j(x) = 0, j=1, \ldots, p \}.$$
 Recall that the **optimal value** of the problem [](#eq:general_optim_chapter7) is given by
 $$p^\star = \inf_{x \in \mathcal{F}} f_0(x)$$
-and $p^\star = + \infty$ whenever the problem is *unfeasible*, i.e., $\mathcal{F} = \emptyset$. See also [this page in Chapter 1](../chapter1/04-general-form.md) for a review of the vocabulary.
+and $p^\star = + \infty$ whenever the problem is *infeasible*, i.e., $\mathcal{F} = \emptyset$. See also [this page in Chapter 1](../chapter1/04-general-form.md) for a review of the vocabulary.
 
 
 For **convex problems**, the constraint set $\Omega$ is defined by

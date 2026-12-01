@@ -38,8 +38,9 @@ $$
 i.e., its gradient $\nabla f$ is $L$-Lipschitz continuous.
 :::
 
-In particular, functions that are not differentiable, or differentiable with non-continuous derivatives are *nonsmooth* functions. Below are two important properties of smooth functions.
+In particular, functions that are not differentiable, or differentiable with non-continuous derivatives are *nonsmooth* functions.
 On the other hand, if $f$ is $L$-smooth, then this implies continuous differentiability of $f$.
+Below are two important properties of smooth functions.
 
 :::{prf:property} Quadratic upper bound
 :label:prop_quad_upper_bound_smooth
@@ -104,17 +105,17 @@ We suppose that $f$ is twice continuously differentiable.
   $$
    p^\top \nabla^2 f(x+\gamma \alpha p)p \leq L \Vert p \Vert^2
   $$
-  In the limit $\alpha \to 0$, we get $p^\top \nabla^2 f(x)p \leq L \Vert p \Vert^2$ (using continuity of the Hessian). Taking $p$ as any of eigenvectors of $\nabla^2 f(x)$ shows that the associated eigenvalues is bounded by $L$.
+  In the limit $\alpha \to 0$, we get $p^\top \nabla^2 f(x)p \leq L \Vert p \Vert^2$ (using continuity of the Hessian). Taking $p$ as any eigenvector of $\nabla^2 f(x)$ shows that the associated eigenvalues is bounded by $L$.
   Hence, $\nabla^2 f(x) \preceq L I_n$.
 - Suppose that $-LI_n \preceq \nabla^2 f(x) \preceq LI_n$ for all $x$. As a result, the operator norm $\Vert\nabla^2 f(x)\Vert_2 = \max(\vert \lambda_1\vert, \ldots, \vert \lambda_n\vert)$ where the $\lambda_i$ are the eigenvalues of $\nabla^2 f(x)$. Since by assumptions all eigenvalues are smaller than $L$ (in absolute value), we get $\Vert \nabla^2 f(x)\Vert_2 \leq L$.
   Now, recall another version of Taylor's theorem, i.e.,
 $$
-  \nabla f(x+p) = \nabla f(x) + \int_0^1 \nabla^2 (x+\gamma p)p \mathrm{d}\gamma
+  \nabla f(x+p) = \nabla f(x) + \int_0^1 \nabla^2 f(x+\gamma p)p \mathrm{d}\gamma
 $$
   We can apply directly this result to bound $\Vert \nabla f(y)-\nabla f(x)\Vert$ as
   \begin{align*}
-    \Vert \nabla f(y)-\nabla f(x)\Vert &= \left\Vert \int_0^1 \nabla^2 (x+\gamma (y-x))(y-x) \mathrm{d}\gamma \right\Vert & \text{(Taylor's theorem)}\\
-    & \leq \int_0^1 \left\Vert  \nabla^2 (x+\gamma (y-x))\right\Vert\Vert y-x \Vert \mathrm{d}\gamma &\\
+    \Vert \nabla f(y)-\nabla f(x)\Vert &= \left\Vert \int_0^1 \nabla^2 f(x+\gamma (y-x))(y-x) \mathrm{d}\gamma \right\Vert & \text{(Taylor's theorem)}\\
+    & \leq \int_0^1 \left\Vert  \nabla^2 f(x+\gamma (y-x))\right\Vert\Vert y-x \Vert \mathrm{d}\gamma &\\
     &\leq \int_0^1 L \Vert y -x \Vert \mathrm{d}\gamma& \text{(bounded operator norm)}\\
     & = L\Vert y -x \Vert&
   \end{align*}
@@ -147,7 +148,7 @@ This result shows that Hessian eigenvalues are lower-bounded by $m$.
 :nonumber:
 :class:dropdown
 - $\Rightarrow$. Suppose that $f$ is $m$-strongly convex.
-  For any $x, p \in \mathbb{R}^N$ and $\alpha > 0$, Taylor's theorem gives
+  For any $x, p \in \mathbb{R}^n$ and $\alpha > 0$, Taylor's theorem gives
   $$
   f(x+\alpha p) = f(x) + \alpha \nabla f(x)^\top p + \frac{1}{2}\alpha^2 p^\top \nabla^2 f(x+\gamma \alpha p) p \text{ for some }\gamma \in (0, 1).
   $$
@@ -165,7 +166,7 @@ This result shows that Hessian eigenvalues are lower-bounded by $m$.
   $$
   f(y) = f(x) + \nabla f(x)^\top (y-x) + \frac{1}{2}(y-x)^\top \nabla^2 f(x + \gamma (y-x)) (y-x)\text{ for some }\gamma \in (0, 1).
   $$
-  Since $\nabla^2 f(x) \succeq m I_n$ this means that $\nabla^2 f(x)- m I_n\succeq 0$, hence for any $z, x\in \mathbb{R}^N$ one has $z^\top (\nabla^2 f(x)- m I_n)z \geq 0$, i.e., $z^\top \nabla^2 f(x)z \geq m \Vert z\Vert^2$.
+  Since $\nabla^2 f(x) \succeq m I_n$ this means that $\nabla^2 f(x)- m I_n\succeq 0$, hence for any $z, x\in \mathbb{R}^n$ one has $z^\top (\nabla^2 f(x)- m I_n)z \geq 0$, i.e., $z^\top \nabla^2 f(x)z \geq m \Vert z\Vert^2$.
   Thus,
   $$
     (y-x)^\top \nabla^2 f(x + \gamma (y-x)) (y-x) \geq m \Vert y -x \Vert^2
@@ -280,8 +281,8 @@ interact(plot_bounds, x0=FloatSlider(value=0.5, min=-1, max=2, step=0.01, descri
 
 The kind of convergence guarantees strongly depend on the **regularity properties** (convexity, smoothness, strong convexity) of the objective  $f$:
 - *Convergence in objective function values*: In this case, we bound the distance to the optimal value
-$f( x^{(k)}) - f(x^\star)$. This condition is usually weaker and requires less assumptions about $f$.
-- *Convergence in iterates*: Here, we bound the distance between the current iterate and a optimal point $x^\star$,
+$f( x^{(k)}) - f(x^\star)$. This condition is usually weaker and requires fewer assumptions about $f$.
+- *Convergence in iterates*: Here, we bound the distance between the current iterate and an optimal point $x^\star$,
 $\Vert x^{(k)} - x^\star\Vert_2$. This usually requires strong convexity of $f$.
 
-In some cases, both type of convergence can be related.
+In some cases, both types of convergence can be related.

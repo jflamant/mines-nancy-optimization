@@ -9,7 +9,6 @@ $$
 f(x^{(K)}) - f(x^\star) \leq \frac{L}{2K}\Vert x^{(0)} - x^\star\Vert_2^2
 $$
 Let $\varepsilon > 0$ be the desired precision after $K$ iterations. Then, if one wants $f(x^{(K)}) - f(x^\star) \leq \varepsilon$, this can be satisfied if
-that
 $$
 \frac{L}{2K}\Vert x^{(0)} - x^\star\Vert_2^2\leq \varepsilon
 $$
@@ -46,9 +45,9 @@ We conclude this chapter with a few important takeaways.
 - convergence rates correspond to worst-case scenarios: they do not tell about the exact rate of algorithms for a given problem
 - this means that gradient descent, **under the right assumptions**, converges **at least with a linear rate**
 - this means that Newton's method, **under the right assumptions**, converges **at least with a quadratic rate**
-\item Statements on number of iterations such as
-$$
-K \geq c_1 \log \frac{1}{\varepsilon} + c_2 \text{ or }  \qquad K \geq c_1 \log \log \frac{1}{\varepsilon} + c_2
-$$
-are "at most" statements.
+- Statements on number of iterations such as
+  $$
+  K \geq c_1 \log \frac{1}{\varepsilon} + c_2 \text{ or }  \qquad K \geq c_1 \log \log \frac{1}{\varepsilon} + c_2
+  $$
+  are "at most" statements.
 :::

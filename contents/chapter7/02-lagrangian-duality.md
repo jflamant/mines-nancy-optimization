@@ -24,7 +24,7 @@ The **Lagrangian** of the problem [](#prob_general_lagrangian) is defined as the
 $$
 L(x, \lambda, \nu) = f_0(x) + \sum_{i=1}^m \lambda_i f_i(x) + \sum_{i=1}^p\nu_i h_i(x)
 $$
-where $\lambda \in \mathbb{R}^m$ and $\nu \in \mathbb{R}^P$ are Lagrange multiplier vectors.
+where $\lambda \in \mathbb{R}^m$ and $\nu \in \mathbb{R}^p$ are Lagrange multiplier vectors.
 :::
 **Comments**
 - $\lambda_i$ is the Lagrange multiplier associated to the $i-$th inequality constraint $f_i(x) \leq 0$;
@@ -43,7 +43,7 @@ $$  g(\lambda, \nu) = \inf_{x\in \mathcal{D}} L(x, \lambda, \nu) = \inf_{x\in \m
 **Comments**
 - the dual function $g$ is **always concave**, even if the problem [](#prob_general_lagrangian) **is not convex**. Proof below!
 - if the Lagrangian $L$ is unbounded below in variable $x$, the dual function $g$ takes on the value $-\infty$
--  the dual function provides a lower bound of the optimal value $p^\star$ of the problem ($\mathcal{P})$.
+-  for $\lambda \geq 0$, the dual function provides a lower bound on the optimal value $p^\star$ of [](#prob_general_lagrangian).
 
 :::{hint} On the concavity of $g$
 To prove that $g$ is a concave function, recall that a function $g: \mathcal{C} \to \mathbb{R}$ is concave if 1) $\mathcal{C}$ is a convex set and 2) $-g$ is a convex function, i.e.,
@@ -70,7 +70,7 @@ $$
 :::{prf:proof}
 :class:dropdown
 Suppose that $\tilde{x}$ is feasible and that $\lambda \geq 0$.
-Hence $f_i(\tilde{x}) \leq 0$ for $i=1, \ldots, m$ and $h_i(x)= 0$ for $i=1, \ldots, p$.
+Hence $f_i(\tilde{x}) \leq 0$ for $i=1, \ldots, m$ and $h_i(\tilde{x})= 0$ for $i=1, \ldots, p$.
 It results that $\sum_{i=1}^m \lambda_i f_i(\tilde{x}) + \sum_{i=1}^p\nu_i h_i(\tilde{x}) \leq 0$.
 Therefore
 $$
@@ -80,7 +80,7 @@ $$
 $$
   f_0(\tilde{x}) \geq L(\tilde{x}, \lambda, \nu) \geq  \inf_{x\in \mathcal{D}} L({x}, \lambda, \nu) = g(\lambda, \nu)
 $$
-The inequality holds for all feasible $\tilde{x}$ and in particular for $\tilde{x} = x^\star$, one gets $g(\lambda, \nu) \leq p^\star$.
+The inequality holds for all feasible $\tilde{x}$; taking the infimum over $\tilde{x} \in \mathcal{F}$ gives $g(\lambda, \nu) \leq p^\star$.
 :::
 
 :::{exercise}
@@ -123,7 +123,7 @@ $$
 
 ## Weak and strong duality
 
- Let $d^\star = \sup_{\lambda \geq 0} g(\lambda, \nu)$ be the optimal value of the dual Lagrange problem.
+Let $d^\star = \sup_{\lambda \geq 0,\, \nu} g(\lambda, \nu)$ be the optimal value of the dual Lagrange problem.
 By the [lower bound property of $g$](#lower_bound_prop_g), we have the fundamental property of **weak duality**.
 
 :::{prf:property} Weak duality
@@ -137,7 +137,7 @@ $$d^\star \leq p^\star$$
 -  Weak duality always holds even if the primal problem [](#prob_general_lagrangian) is not convex
 - the property works even if $d^\star$ or $p^\star$ are infinite.
     - If the primal problem is unbounded below, $p^\star = -\infty$ and hence $d^\star = -\infty$ (dual is infeasible);
-    - if the dual problem is unbounded above, $d=\infty$ and thus $p^\star = \infty$ (primal is infeasible).
+    - if the dual problem is unbounded above, $d^\star=\infty$ and thus $p^\star = \infty$ (primal is infeasible).
 - the quantity $p^\star - d^\star \geq 0$ is called the duality gap
 
 :::{prf:definition} Strong duality
@@ -218,7 +218,7 @@ $$
 $$
 i.e., the order of maximization/ minimization can be interchanged without changing the result.
 
-This equality also characterizes the *saddle point property* of the Lagrangian $L:\mathcal{D} \times \mathbb{R}^m_+$; if $x^\star$ and $\lambda^\star$ are primal and dual optimal (and strong duality holds) one has
+This equality also characterizes the *saddle point property* of the Lagrangian $L:\mathcal{D} \times \mathbb{R}^m_+ \to \mathbb{R}$; if $x^\star$ and $\lambda^\star$ are primal and dual optimal (and strong duality holds) one has
 $$
 L(x^\star, \lambda) \leq L(x^\star, \lambda^\star) \leq L(x, \lambda^\star) \text{ for any } x \text{ and } \lambda \geq 0
 $$
@@ -265,13 +265,13 @@ plt.axvline(1, color='k', linestyle = 'dashed')
 plt.scatter([1], [1], label='saddle point', color='r')
 plt.legend()
 plt.xlabel('$x$')
-plt.ylabel('$\lambda$')
+plt.ylabel(r'$\lambda$')
 
 fig, ax = plt.subplots(ncols=2, sharey=True)
-ax[0].plot(L(x, 1), label='$L(x, \lambda^\star)$', color='b')
-ax[1].plot(L(1, lam),  label='$L(x^\star, \lambda)$', color='r')
+ax[0].plot(x, L(x, 1), label=r'$L(x, \lambda^\star)$', color='b')
+ax[1].plot(lam, L(1, lam), label=r'$L(x^\star, \lambda)$', color='r')
 ax[0].set_xlabel('$x$')
-ax[1].set_xlabel('$\lambda$')
+ax[1].set_xlabel(r'$\lambda$')
 fig.legend();
 :::
 ::::

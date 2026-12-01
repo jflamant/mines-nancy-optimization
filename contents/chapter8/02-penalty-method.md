@@ -41,7 +41,7 @@ Recall $\Omega$ is often parameterized by equality and inequality constraints.
 \end{array}\right\rbrace
 :::
 
-Typical choices of penalty functions: use \alert{quadratic functions}
+Typical choices of penalty functions: use **quadratic functions**
 - **inequality constraint** $f_i(x) \leq 0$: take
     $$
     p(x) = \frac{1}{2}\left[\max(0, f_i(x))\right]^2 := \frac{1}{2}\left[f_i^+(x)\right]^2
@@ -69,20 +69,20 @@ with increasing penalties $\rho_1 < \rho_2 < \ldots < \rho_k \rightarrow +\infty
 
 :::{prf:theorem} Convergence of the penalty method
   Let $f_0$ and $p$ be continuous.
-  Let $x^{(k)}$ be a solution of [](#prob_rho_k). Suppose the sequence $\lbrace \rho_k\rbrace$ is strictly increasing with $\rho_k \rightarrow \infty$ as $k\to \infty$. Then $x^{(k)} \to x^\star$, where $x^\star$ is a solution of [](#prob_penalty_original).
+  Let $x^{(k)}$ be a global minimizer of [](#prob_rho_k). Suppose the sequence $\lbrace \rho_k\rbrace$ is strictly increasing with $\rho_k \rightarrow \infty$ as $k\to \infty$. Then every limit point of $\lbrace x^{(k)}\rbrace$ is a solution of [](#prob_penalty_original).
 :::
 
 This results suggests the following algorithm.
 
 :::{prf:algorithm} Penalty algorithm
 :label:alg:penalty_method
-**input** penalty function $p(x)$, increase parameter $s$, initial penalty $\rho_0$. Stopping criterion.
+**input** penalty function $p(x)$, increase parameter $s > 1$, initial penalty $\rho_0$. Stopping criterion.
 
 1. set $k=0$
-2. **while** stopping criterion not satified **do**
+2. **while** stopping criterion not satisfied **do**
     1.  $x^{(k+1)} \in \operatorname{arg\,min} \left(f_0(x) + \rho_k p(x)\right)$  (possibly using $x^{(k)}$)
-    2. $k:=k+1$
-    3. $\rho_{k+1}:= s\rho_k$
+    2. $\rho_{k+1}:= s\rho_k$
+    3. $k:=k+1$
 
 **return** (approximate) solution $x^{(k)}$
 :::
@@ -157,15 +157,15 @@ $$
 $$
 The objective is convex, with gradient $\nabla f_\rho(x)= x + \rho A^\top (Ax-b)$. Solving $\nabla f_\rho(x) = 0$ gives $x_\rho = \rho(I_n + \rho A^\top A)^{-1}A^\top b$.
 
-Tedious calculations (e.g., using the SVD) show that, in the limit $\rho\to \infty$, $x_\rho \to x^\star$ with $x^\star = A^\top(AA^\top)^{-1}b$.
+Assuming $A$ has full row-rank, tedious calculations (e.g., using the SVD) show that, in the limit $\rho\to \infty$, $x_\rho \to x^\star$ with $x^\star = A^\top(AA^\top)^{-1}b$.
 :::
 
-### A nonconvex 1D example
+### A nonconvex 2D example
 
 We consider the following nonconvex optimization problem
 :::{math}
 \begin{array}{ll}
-\minimize & \quad (x_1-1)^2 + (x_2+1)^2\\
+\minimize & \quad (x_1-2)^2 + (x_2+1)^2\\
 \st&\quad x_1^2+x_2^2 - \sin(3x_1)\cos(2x_2) -2\leq 0
 \end{array}
 :::
@@ -304,4 +304,4 @@ plt.grid(alpha=0.3)
 plt.show()
 ```
 
-In the limit of large $\rho$, we would get the (unique) solution to the initial problem. Stopping at a given $\rho$ value gives an approximation of that point, characterized by the value of $f_1(x)$, which quantifies "how much" we are violating the constraint.
+In the limit of large $\rho$, we would get a solution to the initial problem (provided each penalized problem is solved globally; BFGS only returns local minimizers). Stopping at a given $\rho$ value gives an approximation of that point, characterized by the value of $f_1(x)$, which quantifies "how much" we are violating the constraint.

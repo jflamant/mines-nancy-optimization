@@ -31,7 +31,7 @@ It turns out that projection onto the non-negative orthant is **explicit** and *
 $$P_{\mathbb{R}_+^m}(\lambda) = [\max(0, \lambda_i)]_{i=1}^m$$
 
 Since the dual problem is a *maximization* problem, we can use **projected gradient ascent** on the Lagrangian $L(x^{(k)}, \lambda, \nu)$ for a given $x^{(k)}$. The principle is as follows:
-- given current $(\lambda^{(k)}, \nu^{(k)})$, compute $x^{(k+1)} \in \argmin L(x, \lambda^{(k)}, \nu^{(k)}))$
+- given current $(\lambda^{(k)}, \nu^{(k)})$, compute $x^{(k+1)} \in \argmin_x L(x, \lambda^{(k)}, \nu^{(k)})$
 - then update the Lagrange multipliers by a step of gradient ascent. Since the Lagrangian is separable in $(\lambda, \nu)$
     - $\lambda^{(k+1)}_i = \max(0, \lambda^{(k)}_i + \alpha_k f_i(x^{(k+1)}))$, $i=1, \ldots, m$ (projected gradient ascent)
     - $\nu^{(k+1)}_i =\nu^{(k)}_i + \beta_k h_i(x^{(k+1)})$, $i=1, \ldots, p$ (gradient ascent)
@@ -46,13 +46,13 @@ Under suitable conditions, such algorithm is shown to converge to a saddle-point
 
 1. k:=0
 2. **while** stopping criterion not satisfied **do**
-    1. Primal update $x^{(k+1)} \in \argmin L(x, \lambda^{(k)}, \nu^{(k)}))$
+    1. Primal update $x^{(k+1)} \in \argmin_x L(x, \lambda^{(k)}, \nu^{(k)})$
     2. Dual ascent
         1. $\lambda^{(k+1)}_i = \max(0, \lambda^{(k)}_i + \alpha_k f_i(x^{(k+1)}))$, $i=1, \ldots, m$
         2. $\nu^{(k+1)}_i =\nu^{(k)}_i + \beta_k h_i(x^{(k+1)})$, $i=1, \ldots, p$
     3. k:=k+1
 
-**return** aproximate solution $x^{(k)}$ and optimal Lagrange multipliers $
+**return** approximate solution $x^{(k)}$ and approximate optimal Lagrange multipliers $(\lambda^{(k)}, \nu^{(k)})$
 :::
 
 ## Examples
@@ -66,13 +66,13 @@ $$
 \text{subject to}&\quad (x-2)(x-4)\leq 0
 \end{split}
 $$
-with trivial solution $x^\star = 2$. The Lagrangian is $L(x, \lambda) = x^2+ \lambda (x-2)(x-4) = (1+\lambda)x^2 -6\lambda + 8$.
+with trivial solution $x^\star = 2$. The Lagrangian is $L(x, \lambda) = x^2+ \lambda (x-2)(x-4) = (1+\lambda)x^2 -6\lambda x + 8\lambda$.
 
 For fixed $\lambda \geq 0$, $\argmin_x L(x, \lambda) = 3\lambda/(1+\lambda)$.
 Hence Uzawa's algorithm with fixed step size $\alpha_k = \alpha$ reads
 $$\begin{align}
 x^{(k+1)} &:= 3\lambda^{(k)}/(1+\lambda^{(k)})\\
-\lambda^{(k+1)} &:= \max(0, \lambda^{k} + \alpha (x^{(k+1)} - 2)(x^{(k+1)} - 4))
+\lambda^{(k+1)} &:= \max(0, \lambda^{(k)} + \alpha (x^{(k+1)} - 2)(x^{(k+1)} - 4))
 \end{align}
 $$
 and so on, until convergence. Here's a small example of trajectory on the Lagrangian, for $\lambda^{(0)} = 8$.

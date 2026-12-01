@@ -32,7 +32,7 @@ $$
 **Comments**
 - computing $P_{\Omega}(x_0)$ is itself an optimization problem
 - $P_{\Omega}(x_0)$ returns the closest point(s) (in Euclidean norm) to $x_0$ that belongs to the set $\Omega$
-- when $\Omega$ is closed and convex the projection is unique
+- when $\Omega$ is nonempty, closed and convex the projection is unique
 - if $x_0 \in \Omega$, then $P_{\Omega}(x_0) = x_0$
 - in many important cases, $P_{\Omega}(x_0)$ can be computed explicitly. Example
 $$
@@ -217,7 +217,7 @@ plt.ylabel("$x_2$")
 
 :::{important} PGD summary
 - PGD is **particularly interesting** when the projection operator is either **explicit,  easy to solve, or computationally efficient**.
-- Theoretical analysis of PGD is similar to that of GD (see [Chapter 6](../chapter56/01-intro.md)). In particular, if $f_0$ is convex and $L$-smooth, then convergence is in $\mathcal{O}(1/K)$ (like GD).
+- Theoretical analysis of PGD is similar to that of GD (see [Chapter 6](../chapter6/01-intro.md)). In particular, if $f_0$ is convex and $L$-smooth, then convergence is in $\mathcal{O}(1/K)$ (like GD).
 - PGD is a special case of **proximal gradient method**, used to solve problems of the form
     $$\minimize f(x) + g(x)$$
     where $f$ is differentiable and $g$ is not. To recover PGD, take $g$ to be the indicator function on $\Omega$.

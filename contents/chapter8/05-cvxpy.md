@@ -11,7 +11,7 @@ A set of rules, a **language** that permits to formulate and implement efficient
 This is the underlying language of numerical solvers, such as CVXPY (Python) or CVX (Matlab).
 
 In this course we look at `CVXPy`, a  Python-based solver using Discplined Convex Programming (DCP)
-- see [https://www.cvxpy.org/]({https://www.cvxpy.org/}) for tutorial and documentation
+- see [https://www.cvxpy.org/](https://www.cvxpy.org/) for tutorial and documentation
 - see also the [lectures slides](https://web.stanford.edu/class/ee364a/lectures/cvx_lecture_slides.pdf) on Stanford's convex optimization lecture
 - you can also check the JMLR paper:
 [CVXPY: A Python-Embedded Modeling Language for Convex Optimization](https://www.jmlr.org/papers/volume17/15-408/15-408.pdf) by S. Diamond and S. Boyd
@@ -22,7 +22,7 @@ We consider solving the following problem
 $$\begin{array}{ll}
 \minimize& \quad (x-y)^2\\
 \st & \quad x+y =1\\
-&\quad x-1 \geq 1
+&\quad x-y \geq 1
 \end{array}
 $$
 In CVXPy, the code reads:

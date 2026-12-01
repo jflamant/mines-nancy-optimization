@@ -1,9 +1,16 @@
----
-numbering: false
-title: Welcome!
----
+# Mines Nancy - Optimization course
+
 [![build](https://github.com/jflamant/mines-nancy-optimization/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/jflamant/mines-nancy-optimization/actions/workflows/deploy.yml)
-![last commit)](https://img.shields.io/github/last-commit/jflamant/mines-nancy-optimization/main)
+![last commit](https://img.shields.io/github/last-commit/jflamant/mines-nancy-optimization/main)
+
+Course website: https://jflamant.github.io/mines-nancy-optimization/
+
+<!--
+  Everything below the next line is the website landing page (included by index.md).
+  The badges above stay GitHub-only: MyST downloads remote images at build time,
+  so on the website they would be frozen snapshots instead of live status.
+-->
+<!-- site-landing-start -->
 
 Welcome to the website of the 2026-2027 optimization course at Mines Nancy.
 
